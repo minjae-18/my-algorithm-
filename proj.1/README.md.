@@ -1,0 +1,9 @@
+# Cruise Control Algorithm Comparison: PID vs LQR vs MPC
+
+1차원 차량 크루즈 컨트롤 모델($m\dot{v} + bv = u + d$)을 대상으로 **PID, LQR, MPC** 3가지 제어 알고리즘의 주행 품질, 에너지 효율, 연산 비용, 구현 난이도를 동일 조건에서 비교하는 시뮬레이션 프로젝트입니다.
+
+## 실행 방법
+
+```bash
+pip install -r requirements.txt
+python main.py

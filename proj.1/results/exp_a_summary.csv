@@ -1,0 +1,4 @@
+Controller,Settling_Time(s),Overshoot(%),Max_Drop(m/s),SS_Error(m/s),IAE,Energy(N2s),Avg_Time(us),WCET(us),LOC,Params,Dependency
+PID,N/A,0.0,1.16,5.38,93.55,1.35e+08,0.74,23.02,19,3,None (Pure Python)
+LQR,N/A,0.0,1.16,5.42,93.56,1.35e+08,4.63,508.38,22,3,Plant Model + scipy.linalg
+MPC (N=10),N/A,0.0,6.68,6.68,130.29,6.24e+07,5879.11,25847.82,23,3,Plant Model + scipy.optimize
