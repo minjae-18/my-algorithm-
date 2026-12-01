@@ -26,7 +26,7 @@ TIME_ARR = np.linspace(0, T_TOTAL, STEPS)
 DISTURBANCE_IDX = int(7.5 / DT)  # 7.5초 시점에 오르막 외란 발생
 
 TARGET_V = 20.0     # 목표 속도 (20 m/s = 72 km/h)
-DEFAULT_U_MIN, DEFAULT_U_MAX = -3000.0, 3000.0
+DEFAULT_U_MIN, DEFAULT_U_MAX = -6000.0, 6000.0
 
 
 def step_plant(v, u, d, u_min, u_max):
@@ -43,7 +43,7 @@ def run_pid(disturbance, u_min=DEFAULT_U_MIN, u_max=DEFAULT_U_MAX, steps=STEPS):
     v = 0.0
     integral = 0.0
     prev_error = TARGET_V - v
-    Kp, Ki, Kd = 800.0, 120.0, 50.0
+    Kp, Ki, Kd = 800.0, 300.0, 50.0
 
     v_hist, u_hist, exec_times = [], [], []
     for i in range(steps):
@@ -103,7 +103,7 @@ def run_mpc(disturbance, horizon=10, u_min=DEFAULT_U_MIN, u_max=DEFAULT_U_MAX, s
         v_pred = v_curr
         for k in range(horizon):
             v_pred = v_pred + ((u_seq[k] - B * v_pred) / M) * DT
-            cost += 50.0 * (TARGET_V - v_pred) ** 2 + 0.0001 * (u_seq[k] ** 2)
+            cost += 500.0 * (TARGET_V - v_pred) ** 2 + 1e-6 * (u_seq[k] ** 2)
         return cost
 
     for i in range(steps):
@@ -261,7 +261,7 @@ def run_experiment_c():
     """실험 C: 엔진 출력 제한 강화(u_max=1200N) 시 PID 와인드업 vs MPC 제약조건 준수"""
     print("\n[실험 C] 엔진 출력 제한(1200N) 포화/와인드업 비교 실행 중...")
     dist = np.zeros(STEPS)
-    u_lim = 1200.0
+    u_lim = 2500.0
 
     pid_v, pid_u, _ = run_pid(dist, u_min=-u_lim, u_max=u_lim)
     lqr_v, lqr_u, _ = run_lqr(dist, u_min=-u_lim, u_max=u_lim)
