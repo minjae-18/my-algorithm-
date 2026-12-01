@@ -274,11 +274,11 @@ def run_experiment_c():
 
     ax1.axhline(TARGET_V, color="k", linestyle="--", label="Target (20 m/s)")
     ax1.set_ylabel("Velocity (m/s)")
-    ax1.set_title("Experiment C: Actuator Saturation (u_max = 1200 N)")
+    ax1.set_title("Experiment C: Actuator Saturation (u_max = 2500 N)")
     ax1.legend()
     ax1.grid(True)
 
-    ax2.axhline(u_lim, color="r", linestyle=":", label="Max Engine Limit (1200 N)")
+    ax2.axhline(u_lim, color="r", linestyle=":", label="Max Engine Limit (2500 N)")
     ax2.set_ylabel("Control Force (N)")
     ax2.set_xlabel("Time (s)")
     ax2.legend()
