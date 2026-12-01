@@ -258,8 +258,8 @@ def run_experiment_b():
 
 
 def run_experiment_c():
-    """실험 C: 엔진 출력 제한 강화(u_max=1200N) 시 PID 와인드업 vs MPC 제약조건 준수"""
-    print("\n[실험 C] 엔진 출력 제한(1200N) 포화/와인드업 비교 실행 중...")
+    """실험 C: 엔진 출력 제한 강화(u_max=2500N) 시 PID 와인드업 vs MPC 제약조건 준수"""
+    print("\n[실험 C] 엔진 출력 제한(2500N) 포화/와인드업 비교 실행 중...")
     dist = np.zeros(STEPS)
     u_lim = 2500.0
 
